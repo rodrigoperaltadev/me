@@ -336,6 +336,13 @@
     bottom: 16px;
   }
 
+  /* Stack above language toggle — both share the left edge on mobile. */
+  .cv-scroll-top {
+    left: 12px;
+    bottom: 4.75rem;
+    padding: 10px;
+  }
+
   .cv-print-button {
     right: 12px;
     bottom: 16px;

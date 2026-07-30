@@ -8,8 +8,9 @@ const SHOW_AFTER_PX = 400;
 
 /**
  * Fixed “back to top” control for the CV page. Appears after scrolling past
- * SHOW_AFTER_PX. Lives bottom-left so it doesn’t collide with LanguageToggle
- * / PrintButton on the right. Hidden when printing (`cv-print-hide`).
+ * SHOW_AFTER_PX. Bottom-left on desktop (languages/print stay right). On mobile
+ * languages also move left — CSS stacks this control above `.cv-language-toggle`.
+ * Hidden when printing (`cv-print-hide`).
  */
 export function ScrollToTop({ lang }: { lang: CvLang }) {
   const [visible, setVisible] = useState(false);
@@ -29,11 +30,12 @@ export function ScrollToTop({ lang }: { lang: CvLang }) {
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label={label}
+      title={label}
       tabIndex={visible ? 0 : -1}
       className={[
         "cv-print-hide cv-scroll-top fixed bottom-6 left-6 z-50",
-        "inline-flex items-center gap-2 border border-accent bg-background",
-        "px-4 py-3 font-mono text-sm uppercase tracking-widest text-accent",
+        "inline-flex items-center justify-center border border-accent bg-background",
+        "p-3 text-accent",
         "shadow-[4px_4px_0px_0px_var(--color-accent)]",
         "transition-all duration-200",
         "hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_var(--color-accent)]",
@@ -43,7 +45,6 @@ export function ScrollToTop({ lang }: { lang: CvLang }) {
       ].join(" ")}
     >
       <ArrowUp className="h-4 w-4 shrink-0" aria-hidden />
-      <span className="hidden sm:inline">{label}</span>
     </button>
   );
 }
