@@ -18,7 +18,7 @@ export function LanguageToggle({ lang }: { lang: CvLang }) {
   return (
     <nav
       aria-label="CV language"
-      className="cv-print-hide fixed bottom-[5.25rem] right-6 z-50 inline-flex border border-accent bg-background shadow-[4px_4px_0px_0px_var(--color-accent)]"
+      className="cv-print-hide cv-language-toggle fixed bottom-[5.25rem] right-6 z-50 inline-flex border border-accent bg-background shadow-[4px_4px_0px_0px_var(--color-accent)]"
     >
       <Link
         href="/cv"

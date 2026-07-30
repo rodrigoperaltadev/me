@@ -5,6 +5,10 @@
 
 .cv-root {
   min-height: 100vh;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-x: clip;
   background: var(--color-background);
   display: flex;
   justify-content: center;
@@ -17,6 +21,7 @@
 .cv-sheet {
   width: 210mm;
   max-width: 100%;
+  min-width: 0;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   padding: 22mm 20mm;
@@ -32,6 +37,11 @@
   border-bottom: 2px solid var(--color-accent);
   padding-bottom: 16px;
   margin-bottom: 18px;
+}
+
+.cv-header > div,
+.cv-contact {
+  min-width: 0;
 }
 
 .cv-name {
@@ -78,8 +88,11 @@
 
 .cv-contact a,
 .cv-contact li > span:not(.cv-contact-icon) {
+  min-width: 0;
+  max-width: 100%;
   color: var(--color-text-secondary);
   text-decoration: none;
+  overflow-wrap: anywhere;
   order: 1;
 }
 
@@ -237,6 +250,99 @@
   font-family: var(--font-mono);
   font-size: 9.5px;
   color: var(--color-muted);
+}
+
+/* ============================================================
+   MOBILE: keep the document readable at phone widths.
+   The desktop sheet keeps A4 proportions; phones use the full viewport.
+   ============================================================ */
+@media (max-width: 640px) {
+  .cv-root {
+    align-items: flex-start;
+    padding: 16px 12px 88px;
+  }
+
+  .cv-sheet {
+    width: 100%;
+    padding: 24px 16px;
+  }
+
+  .cv-header {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .cv-header > div,
+  .cv-contact {
+    width: 100%;
+  }
+
+  .cv-name {
+    font-size: clamp(24px, 8vw, 30px);
+  }
+
+  .cv-contact li {
+    justify-content: flex-start;
+  }
+
+  .cv-contact-icon {
+    order: 0;
+  }
+
+  .cv-skill-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .cv-entry-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .cv-entry-title {
+    min-width: 0;
+  }
+
+  .cv-entry-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 8px;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .cv-year,
+  .cv-industry {
+    display: inline;
+  }
+
+  .cv-industry {
+    margin-top: 0;
+  }
+
+  .cv-footer {
+    flex-wrap: wrap;
+    gap: 6px 16px;
+  }
+
+  .cv-footer span {
+    overflow-wrap: anywhere;
+  }
+
+  .cv-language-toggle {
+    right: auto;
+    left: 12px;
+    bottom: 16px;
+  }
+
+  .cv-print-button {
+    right: 12px;
+    bottom: 16px;
+    padding: 10px 12px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
 }
 
 /* ============================================================

@@ -2,7 +2,7 @@
 // In dev/local, falls back to "local" / "dev" so the module is safe to import
 // from any component without a thrown `process is not defined` etc.
 export const SITE_VERSION: string =
-  process.env.NEXT_PUBLIC_SITE_VERSION ?? "1.0.0";
+  process.env.NEXT_PUBLIC_SITE_VERSION ?? "1.0.1";
 
 export const BUILD_SHA: string =
   process.env.NEXT_PUBLIC_GIT_SHA ?? "local";
@@ -14,4 +14,4 @@ export const BUILD_DATE: string =
 // additions to the CV (new certification, talk, side project) and major (2.0)
 // for a meaningful career shift (new primary role, major repositioning).
 // Independent from SITE_VERSION.
-export const CV_VERSION: string = "1.0";
+export const CV_VERSION: string = "1.1";

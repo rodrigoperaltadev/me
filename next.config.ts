@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_GIT_SHA: gitShort(),
     NEXT_PUBLIC_BUILD_DATE: buildDate(),
-    NEXT_PUBLIC_SITE_VERSION: "1.0.0",
+    NEXT_PUBLIC_SITE_VERSION: "1.0.1",
   },
   experimental: {
     viewTransition: true,

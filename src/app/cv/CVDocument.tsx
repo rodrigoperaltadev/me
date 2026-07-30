@@ -7,6 +7,7 @@ import {
 } from "@/lib/cvContent";
 import { PrintButton } from "./PrintButton";
 import { LanguageToggle } from "./LanguageToggle";
+import { ScrollToTop } from "./ScrollToTop";
 import {
   MailIcon,
   GlobeIcon,
@@ -53,6 +54,7 @@ export async function CVDocument({ lang }: { lang: CvLang }) {
     <main className="cv-root">
       <LanguageToggle lang={lang} />
       <PrintButton />
+      <ScrollToTop lang={lang} />
 
       <article className="cv-sheet">
         {/* Header (page 1). Pages 2+ get breathing room from the @page margin. */}
