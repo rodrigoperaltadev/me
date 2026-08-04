@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { AppProvider } from "@/components/AppProvider";
 import { ViewTransitions } from "next-view-transitions";
@@ -113,6 +114,7 @@ export default function RootLayout({
           <AppProvider>{children}</AppProvider>
         </ViewTransitions>
         {isProduction && <Analytics />}
+        {isProduction && <SpeedInsights />}
       </body>
     </html>
   );
