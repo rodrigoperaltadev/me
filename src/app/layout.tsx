@@ -1,9 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { AppProvider } from "@/components/AppProvider";
 import { ViewTransitions } from "next-view-transitions";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, isPreview, isProduction, getPreviewUrl } from "@/lib/site";
+
+const previewUrl = getPreviewUrl();
+const baseUrl = previewUrl ?? SITE_URL;
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -23,7 +27,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL(baseUrl),
   title: {
     default: "Rodrigo Peralta | Senior React & React Native Engineer",
     template: "%s | Rodrigo Peralta",
@@ -43,11 +47,11 @@ export const metadata: Metadata = {
     "Rodrigo Peralta",
     "portfolio",
   ],
-  authors: [{ name: "Rodrigo Peralta", url: SITE_URL }],
+  authors: [{ name: "Rodrigo Peralta", url: baseUrl }],
   creator: "Rodrigo Peralta",
   openGraph: {
     type: "website",
-    url: SITE_URL,
+    url: baseUrl,
     siteName: "Rodrigo Peralta",
     title: "Rodrigo Peralta | Senior React & React Native Engineer",
     description:
@@ -61,18 +65,20 @@ export const metadata: Metadata = {
       "Senior React & React Native Engineer with 8+ years building production mobile and web apps. React Native, Next.js, TypeScript, Python, AI.",
     creator: "@rodrigoperaltadev",
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  robots: isPreview
+    ? { index: false, follow: false }
+    : {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+        },
+      },
   alternates: {
-    canonical: SITE_URL,
+    canonical: baseUrl,
   },
 };
 
@@ -106,6 +112,7 @@ export default function RootLayout({
         <ViewTransitions>
           <AppProvider>{children}</AppProvider>
         </ViewTransitions>
+        {isProduction && <Analytics />}
       </body>
     </html>
   );
