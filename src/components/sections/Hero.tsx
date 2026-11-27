@@ -4,7 +4,9 @@ import React, { useEffect, useState, useRef } from "react";
 import { useApp } from "@/components/AppProvider";
 import { TerminalWindow } from "@/components/ui/TerminalWindow";
 import { BrutalistButton } from "@/components/ui/BrutalistButton";
+import { Github } from "lucide-react";
 import gsap from "gsap";
+import { CV_CONTACT } from "@/lib/cvContent";
 
 export function Hero() {
   const { dict } = useApp();
@@ -133,6 +135,16 @@ export function Hero() {
                 <BrutalistButton variant="secondary" onClick={() => document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" })}>
                   {dict.hero.viewRecords}
                 </BrutalistButton>
+                <a
+                  href={CV_CONTACT.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub profile"
+                  className="px-10 py-5 font-mono font-bold uppercase tracking-widest text-[10px] transition-all flex items-center justify-center gap-2 border border-border text-text-secondary hover:border-accent hover:text-accent bg-transparent hover:bg-accent/5"
+                >
+                  <Github className="w-4 h-4" aria-hidden="true" />
+                  GitHub
+                </a>
               </div>
             </div>
 

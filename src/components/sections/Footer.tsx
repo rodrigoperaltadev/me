@@ -1,7 +1,9 @@
 "use client";
 
 import React from "react";
+import { Github } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
+import { CV_CONTACT } from "@/lib/cvContent";
 import { SITE_VERSION, BUILD_SHA, BUILD_DATE, CV_VERSION } from "@/lib/version";
 
 export function Footer() {
@@ -19,6 +21,16 @@ export function Footer() {
             {dict.footer.status}
           </span>
         </div>
+        <a
+          href={CV_CONTACT.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub profile"
+          className="flex items-center gap-2 font-mono text-[10px] text-[var(--color-muted)] hover:text-accent uppercase tracking-widest transition-colors order-2 md:order-3"
+        >
+          <Github className="w-4 h-4" aria-hidden="true" />
+          GitHub
+        </a>
         <div className="font-mono text-[10px] text-[var(--color-muted)] uppercase tracking-widest">
           {dict.footer.builtWith}
           <div className="mt-1 opacity-80">
