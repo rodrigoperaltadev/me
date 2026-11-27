@@ -3,7 +3,7 @@
 import React from "react";
 import { Github } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
-import { CV_CONTACT } from "@/lib/cvContent";
+import { CV_CONTACT } from "@/lib/contact";
 import { SITE_VERSION, BUILD_SHA, BUILD_DATE, CV_VERSION } from "@/lib/version";
 
 export function Footer() {

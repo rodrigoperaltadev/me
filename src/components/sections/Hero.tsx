@@ -6,7 +6,7 @@ import { TerminalWindow } from "@/components/ui/TerminalWindow";
 import { BrutalistButton } from "@/components/ui/BrutalistButton";
 import { Github } from "lucide-react";
 import gsap from "gsap";
-import { CV_CONTACT } from "@/lib/cvContent";
+import { CV_CONTACT } from "@/lib/contact";
 
 export function Hero() {
   const { dict } = useApp();

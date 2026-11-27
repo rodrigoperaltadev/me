@@ -1,18 +1,9 @@
 import { getCoreSkills } from "./content/loaders";
+import { CV_CONTACT } from "./contact";
 
 export type CvLang = "en" | "es";
 
-/** Static contact info — language-independent. */
-export const CV_CONTACT = {
-  name: "Rodrigo Peralta",
-  email: "rodrigoperalta.dev@gmail.com",
-  website: "rodrigoperalta.ar",
-  websiteUrl: "https://rodrigoperalta.ar",
-  github: "github.com/rodrigoperaltadev",
-  githubUrl: "https://github.com/rodrigoperaltadev",
-  linkedin: "linkedin.com/in/rodrigo-alexis-peralta",
-  linkedinUrl: "https://www.linkedin.com/in/rodrigo-alexis-peralta/",
-};
+export { CV_CONTACT };
 
 /** Localized UI strings for the CV document. */
 export const CV_STRINGS: Record<
